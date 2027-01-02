@@ -2,46 +2,46 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0507">
 <title>Чипс Студия</title>
 <script src="https://telegram.org/js/telegram-web-app.js" onerror="window.__noTg=1"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{--acc:#ff2440;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.14)}
 header,#panel,#sceneWrap{user-select:none;-webkit-user-select:none}input,textarea{user-select:text}
-html,body{height:100%}
-body{background:#0b0507;color:#fff;font-family:"Segoe UI",system-ui,Arial,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+html,body{height:100%;height:100dvh}
+body{background:#0b0507;color:#fff;font-family:"Segoe UI",system-ui,Arial,sans-serif;overflow:hidden;display:flex;flex-direction:column;overscroll-behavior:none}
 body.tg{background:#0b0507}
 .glass{background:var(--glass);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 24px rgba(0,0,0,.45);border-radius:16px}
-body.frost .glass{background:rgba(255,255,255,.13)}
-header{display:flex;align-items:center;gap:12px;padding:10px 16px;flex:0 0 auto}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;flex:0 0 auto;padding-top:calc(10px + env(safe-area-inset-top))}
 header h1{font-size:20px;letter-spacing:.5px}
 header h1 em{font-style:normal;color:var(--acc)}
 .hspace{flex:1}
-.hbtn{padding:8px 18px;border-radius:999px;cursor:pointer;font-size:14px;color:#fff;user-select:none}
 #clock{font-variant-numeric:tabular-nums;opacity:.85;font-size:14px}
 main{flex:1;display:grid;grid-template-columns:1fr 350px;gap:14px;min-height:0}
-#sceneWrap{position:relative;border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#2a0d13 0%,#150609 55%,#0b0507 100%)}
-#cv{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:16px}
+#sceneWrap{position:relative;border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#2a0d13 0%,#150609 55%,#0b0507 100%);touch-action:none}
+#cv{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:16px;touch-action:none}
 #recBadge{position:absolute;top:12px;left:12px;display:none;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,36,64,.85);font-size:13px;font-weight:600}
 #recBadge i{width:9px;height:9px;border-radius:50%;background:#fff;animation:bl 1s infinite}
 @keyframes bl{50%{opacity:.2}}
 #panel{width:350px;flex:0 0 350px;display:flex;flex-direction:column;min-height:0}
-#panelScroll{flex:1;overflow-y:auto;padding:14px;scrollbar-width:thin}
+#panelScroll{flex:1;overflow-y:auto;padding:14px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .sec{margin-bottom:18px}
 .sec h3{font-size:12px;letter-spacing:1.5px;color:var(--acc);text-transform:uppercase;margin-bottom:10px}
-.row{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.row{display:flex;align-items:center;gap:10px;margin-bottom:9px;min-height:38px}
 .row label{flex:0 0 118px;font-size:13px;opacity:.85}
 .row .val{flex:0 0 44px;text-align:right;font-size:12px;font-variant-numeric:tabular-nums;opacity:.8}
-input[type=range]{flex:1;appearance:none;-webkit-appearance:none;height:4px;border-radius:2px;background:rgba(255,255,255,.18);outline:none}
-input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,36,64,.35)}
-input[type=text],input[type=password]{background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:12px;color:#fff;padding:9px 12px;font-size:14px;width:100%;outline:none}
+input[type=range]{flex:1;appearance:none;-webkit-appearance:none;height:6px;border-radius:3px;background:rgba(255,255,255,.18);outline:none}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,36,64,.35);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,36,64,.35);cursor:pointer;border:none}
+input[type=text],input[type=password]{background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:12px;color:#fff;padding:11px 12px;font-size:16px;width:100%;outline:none}
 input[type=text]:focus,input[type=password]:focus{border-color:var(--acc)}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
-.pill{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid var(--line);font-size:13px;cursor:pointer;user-select:none;transition:.15s}
+.pill{padding:9px 15px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid var(--line);font-size:13px;cursor:pointer;user-select:none;transition:.15s;min-height:38px;display:inline-flex;align-items:center}
 .pill.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
-.chk{display:flex;align-items:center;gap:9px;font-size:13px;margin-bottom:9px;cursor:pointer;user-select:none}
-.chk input{accent-color:var(--acc);width:16px;height:16px}
+.chk{display:flex;align-items:center;gap:11px;font-size:14px;margin-bottom:10px;cursor:pointer;user-select:none;min-height:34px}
+.chk input{accent-color:var(--acc);width:20px;height:20px;flex:0 0 20px}
 .hint{font-size:12px;opacity:.6;line-height:1.5;margin-top:6px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tile{border-radius:16px;padding:12px;cursor:pointer;text-align:center;background:rgba(255,255,255,.1);border:1px solid var(--line);transition:.15s}
@@ -50,107 +50,83 @@ input[type=text]:focus,input[type=password]:focus{border-color:var(--acc)}
 .tile .mini i{position:absolute;background:rgba(255,255,255,.4);border-radius:3px}
 .tile b{font-size:13px;display:block}
 .tile span{font-size:11px;opacity:.6}
-.filebtn{display:block;text-align:center;padding:14px;border-radius:14px;border:1.5px dashed rgba(255,255,255,.3);cursor:pointer;font-size:14px;background:rgba(255,255,255,.05)}
+.filebtn{display:block;text-align:center;padding:16px;border-radius:14px;border:1.5px dashed rgba(255,255,255,.3);cursor:pointer;font-size:14px;background:rgba(255,255,255,.05);min-height:64px}
 .filebtn:hover{border-color:var(--acc)}
-.bigbtn{display:block;width:100%;padding:13px;border:none;border-radius:14px;background:linear-gradient(135deg,#ff2440,#c40f2c);color:#fff;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(255,36,64,.35)}
+.bigbtn{display:block;width:100%;padding:15px;border:none;border-radius:14px;background:linear-gradient(135deg,#ff2440,#c40f2c);color:#fff;font-size:16px;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(255,36,64,.35);min-height:52px}
 .bigbtn:disabled{opacity:.45;cursor:default}
 #recStatus{font-size:12px;opacity:.75;margin-top:8px;min-height:16px}
-#taskbar{flex:0 0 auto;display:flex;justify-content:center;gap:10px;padding:12px 10px 14px}
-.tab{padding:10px 20px;border-radius:999px;cursor:pointer;font-size:14px;color:#fff;user-select:none;transition:.15s}
+#taskbar{flex:0 0 auto;display:flex;justify-content:center;gap:8px;padding:10px 10px calc(12px + env(safe-area-inset-bottom))}
+.tab{padding:10px 16px;border-radius:999px;cursor:pointer;font-size:13px;color:#fff;user-select:none;transition:.15s;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
 .tab.on{background:linear-gradient(135deg,#ff2440,#c40f2c);font-weight:600;box-shadow:0 4px 14px rgba(255,36,64,.4)}
 .tab.locked{opacity:.35;cursor:not-allowed}
-#toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);padding:10px 18px;border-radius:12px;background:rgba(0,0,0,.8);border:1px solid var(--line);font-size:13px;display:none;z-index:99;max-width:80vw}
+#toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);padding:11px 18px;border-radius:12px;background:rgba(0,0,0,.8);border:1px solid var(--line);font-size:14px;display:none;z-index:99;max-width:80vw;text-align:center}
 #meter{height:8px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden;margin:4px 0 10px}
 #meterFill{height:100%;width:0%;background:linear-gradient(90deg,#ff2440,#ff8896);transition:width .05s}
-.overlay{position:fixed;inset:0;background:rgba(5,2,3,.86);backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
-.acard{width:min(420px,94vw);padding:28px;border-radius:24px}
-.acard h2{font-size:22px;margin-bottom:6px}
-.acard h2 em{font-style:normal;color:var(--acc)}
-.acard p{font-size:13px;opacity:.7;margin-bottom:18px;line-height:1.5}
-.acard label{display:block;font-size:12px;opacity:.7;margin:12px 0 5px}
-.acard input{margin-bottom:4px}
-.acard .err{color:#ff6a7e;font-size:12px;min-height:16px;margin:8px 0}
-.req{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:13px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.req b{color:var(--acc)}
-.req .st{margin-left:auto;font-size:11px;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.1)}
-.req .st.ok{background:rgba(60,200,90,.25)}
-.req .st.no{background:rgba(255,36,64,.3)}
-.minibtn{padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;font-size:12px;cursor:pointer}
-.minibtn.red{background:rgba(255,36,64,.25);border-color:var(--acc)}
-@media (max-width:860px){
- main{flex-direction:column;padding:0 10px;gap:10px}
- #panel{width:100%;flex:0 0 auto;max-height:38vh}
- #sceneWrap{min-height:44vh}
+
+/* ===== ПЛАНШЕТЫ И ТЕЛЕФОНЫ ===== */
+@media (max-width:900px){
+ main{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:0 10px;gap:10px;min-height:0}
+ #sceneWrap{min-height:46vh;max-height:58vh;height:50vh}
+ #panel{width:100%;flex:0 0 auto;max-height:38vh;min-height:0}
+ #panelScroll{padding:12px}
+}
+@media (max-width:520px){
+ header{padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top))}
+ header h1{font-size:17px}
+ #clock{font-size:12px}
+ main{padding:0 8px;gap:8px}
+ #sceneWrap{border-radius:16px;min-height:44vh;max-height:56vh;height:48vh}
+ #panel{border-radius:16px;max-height:40vh}
+ .sec{margin-bottom:14px}
+ .sec h3{font-size:11px;margin-bottom:8px}
+ .row{gap:8px;margin-bottom:7px;min-height:36px}
+ .row label{flex:0 0 96px;font-size:12px}
+ .row .val{flex:0 0 36px;font-size:11px}
+ .pill{padding:8px 12px;font-size:12px;min-height:36px}
+ .chk{font-size:13px;margin-bottom:8px;gap:10px}
+ .chk input{width:19px;height:19px;flex:0 0 19px}
+ .filebtn{padding:14px;font-size:13px;min-height:58px}
+ .bigbtn{padding:14px;font-size:15px;min-height:50px}
+ .tile{padding:10px}
+ .tile .mini{height:44px}
+ .tile b{font-size:12px}
+ .tile span{font-size:10px}
+ #taskbar{gap:5px;padding:8px 6px calc(10px + env(safe-area-inset-bottom))}
+ .tab{padding:9px 11px;font-size:12px;min-height:38px}
+ #toast{bottom:68px;font-size:13px;padding:10px 14px}
+ input[type=text],input[type=password]{padding:12px;font-size:16px}
+}
+@media (max-width:380px){
+ .tab{padding:8px 9px;font-size:11px}
+ .row label{flex:0 0 84px;font-size:11px}
+ header h1{font-size:15px}
+}
+
+/* ===== ЛАНДШАФТ НА ТЕЛЕФОНЕ ===== */
+@media (max-width:900px) and (orientation:landscape) and (max-height:500px){
+ main{grid-template-columns:1fr 300px;grid-template-rows:1fr;padding:0 8px}
+ #sceneWrap{min-height:0;max-height:none;height:auto}
+ #panel{max-height:none;height:auto;width:300px;flex:0 0 300px}
+ #panelScroll{padding:10px}
+ header{padding:6px 12px;padding-top:calc(6px + env(safe-area-inset-top))}
+ header h1{font-size:15px}
+ #taskbar{padding:6px 8px calc(8px + env(safe-area-inset-bottom))}
+ .tab{padding:8px 12px;font-size:12px;min-height:34px}
+}
+
+/* ===== ОЧЕНЬ БОЛЬШИЕ ЭКРАНЫ ===== */
+@media (min-width:1600px){
+ main{grid-template-columns:1fr 400px;gap:18px}
+ #panel{width:400px;flex:0 0 400px}
+ #panelScroll{padding:18px}
 }
 </style>
 </head>
 <body>
 
-<div id="authOverlay" class="overlay" style="display:none">
- <div class="acard glass">
-  <h2>Чипс <em>Студия</em></h2>
-  <p>Чтобы попасть в студию, отправь заявку: укажи свой юзернейм в Telegram и придумай пароль. Заявку увидит администратор.</p>
-  <label>Юзернейм в Telegram</label>
-  <input id="authUser" type="text" placeholder="@username" autocomplete="off">
-  <label>Пароль</label>
-  <input id="authPass" type="password" placeholder="Придумай пароль">
-  <div class="err" id="authErr"></div>
-  <button class="bigbtn" id="authSend">Отправить заявку</button>
- </div>
-</div>
-
-<div id="waitOverlay" class="overlay" style="display:none">
- <div class="acard glass">
-  <h2>Заявка <em>на рассмотрении</em></h2>
-  <p id="waitMsg">Заявка на рассмотрении. Администратор увидит её и одобрит.</p>
-  <button class="bigbtn" id="waitCheck">Проверить статус</button>
-  <label>Код одобрения</label>
-  <input id="waitCode" type="text" placeholder="" autocomplete="off">
-  <div class="err" id="waitErr"></div>
-  <button class="bigbtn" id="waitAct">Активировать код</button>
-  <button class="minibtn" id="waitBack" style="margin-top:10px;width:100%">Отправить новую заявку</button>
- </div>
-</div>
-<div id="blockOverlay" class="overlay" style="display:none">
- <div class="acard glass">
-  <h2>Аккаунт <em>заблокирован</em></h2>
-  <p>Администратор заблокировал этот аккаунт. Доступ к студии закрыт.</p>
-  <button class="bigbtn" id="blockCheck">Проверить статус</button>
-  <button class="minibtn" id="blockExit" style="margin-top:10px;width:100%">Выйти</button>
- </div>
-</div>
-<div id="adminOverlay" class="overlay" style="display:none">
- <div class="acard glass" style="width:min(560px,96vw);max-height:92vh;overflow-y:auto">
-  <div id="adminLogin">
-   <h2>Админ-панель</h2>
-   <p>Вход по паролю администратора.</p>
-   <input id="adminPass" type="password" placeholder="Пароль">
-   <div class="err" id="adminErr"></div>
-   <button class="bigbtn" id="adminEnter">Войти</button>
-  </div>
-  <div id="adminBody" style="display:none">
-   <h2>Заявки <em>на доступ</em></h2>
-   <p>Все заявки из формы регистрации. Пароль по умолчанию — <b>chips</b>, смените его ниже.</p>
-   <div id="reqList"></div>
-   <h3 style="color:var(--acc);font-size:12px;letter-spacing:1.5px;margin:16px 0 8px">УВЕДОМЛЕНИЯ В TELEGRAM</h3>
-   <p style="font-size:12px;opacity:.7;margin-bottom:8px">Впишите токен бота (от @BotFather) и ваш chat_id — тогда каждая новая заявка будет приходить вам сообщением.</p>
-   <input id="botToken" type="text" placeholder="Токен бота: 123456:ABC-...">
-   <div style="height:8px"></div>
-   <input id="chatId" type="text" placeholder="Ваш chat_id (узнать у @userinfobot)">
-   <div class="err" id="tgErr"></div>
-   <button class="minibtn" id="tgSave">Сохранить</button> <button class="minibtn" id="tgTest">Тестовое сообщение</button>
-   <h3 style="color:var(--acc);font-size:12px;letter-spacing:1.5px;margin:16px 0 8px">ПАРОЛЬ АДМИНИСТРАТОРА</h3>
-   <div class="row"><input id="newAdminPass" type="text" placeholder="Новый пароль" style="flex:1"><button class="minibtn" id="passSave">Сменить</button></div>
-   <div style="height:14px"></div>
-   <button class="minibtn red" id="adminExit">Выйти из панели</button>
-  </div>
- </div>
-</div>
-
 <header>
- <h1 id="titleH1" style="cursor:pointer">Чипс <em>Студия</em></h1>
+ <h1>Чипс <em>Студия</em></h1>
  <div class="hspace"></div>
- <div class="hbtn glass" id="glassBtn">Выйти</div>
  <div id="clock">00:00</div>
 </header>
 
@@ -229,7 +205,7 @@ input[type=text]:focus,input[type=password]:focus{border-color:var(--acc)}
      <div class="pill" data-col="Малиновый">Малиновый</div>
      <div class="pill" data-col="Белый">Белый</div>
     </div>
-    <div class="row" style="margin-top:8px"><label>Свой цвет</label><input type="color" id="cCustom" value="#ff2440" style="width:44px;height:30px;border:none;background:none;cursor:pointer"><span class="val" id="vCustom"></span></div>
+    <div class="row" style="margin-top:8px"><label>Свой цвет</label><input type="color" id="cCustom" value="#ff2440" style="width:50px;height:36px;border:none;background:none;cursor:pointer"><span class="val" id="vCustom"></span></div>
    </div>
 
    <div class="sec" data-pane="motion" style="display:none">
@@ -338,152 +314,9 @@ function saveP(){try{localStorage.setItem("chips_set",JSON.stringify(P))}catch(e
 
 var COLORS={"Багровый":"#ff2440","Алый":"#ff3b30","Кровавый":"#b3121f","Огонь":"#ff5a1f","Малиновый":"#ff2d78","Белый":"#f5f5f5"};
 
-/* ---------- Регистрация и админка ---------- */
-function show(el,on){el.style.display=on?"flex":"none"}
-function requests(){try{return JSON.parse(localStorage.getItem("chips_reqs")||"[]")}catch(e){return[]}}
-function saveReq(r){try{localStorage.setItem("chips_reqs",JSON.stringify(r))}catch(e){}}
-function normU(u){u=(u||"").trim().toLowerCase();if(u.charAt(0)==="@")u=u.slice(1);return u}
-function myReq(){var n=normU(localStorage.getItem("chips_auth_user")||"");var r=requests();for(var i=0;i<r.length;i++){if(normU(r[i].u)===n)return r[i]}return null}
-function hideAll(){show($("authOverlay"),false);show($("waitOverlay"),false);show($("blockOverlay"),false);show($("adminOverlay"),false)}
-function grant(){try{localStorage.setItem("chips_auth","1")}catch(e){}hideAll();toast("Доступ открыт. Добро пожаловать в студию!")}
-function logout(){try{localStorage.removeItem("chips_auth");localStorage.removeItem("chips_auth_user")}catch(e){}hideAll();show($("authOverlay"),true);toast("Вы вышли из профиля")}
-function accessScreen(){
- var q=myReq();
- if(q&&q.st==="заблокирован"){hideAll();show($("blockOverlay"),true);return false}
- if(q&&q.st==="новая"){hideAll();renderWait();show($("waitOverlay"),true);return false}
- if(q&&q.st==="отклонена"){hideAll();renderWait();show($("waitOverlay"),true);return false}
- return true;
-}
-function renderWait(){
- var q=myReq();
- if(q&&q.st==="одобрена"){grant();return}
- if(q&&q.st==="отклонена"){$("waitMsg").textContent="Заявку отклонили. Можно отправить новую — кнопка ниже.";return}
- $("waitMsg").textContent="Заявка на рассмотрении. Администратор увидит её и одобрит.";
-}
-$("authSend").onclick=function(){
- var u=$("authUser").value.trim(),p=$("authPass").value;
- if(!u){$("authErr").textContent="Введите юзернейм";return}
- if(u.charAt(0)!=="@")u="@"+u;
- if(u.length<4){$("authErr").textContent="Слишком короткий юзернейм";return}
- if(!p||p.length<4){$("authErr").textContent="Пароль — минимум 4 символа";return}
- var r=requests(),n=normU(u),dup=null,i;
- for(i=0;i<r.length;i++){if(normU(r[i].u)===n&&r[i].st==="новая"){dup=r[i];break}}
- if(dup){$("authErr").textContent="Такая заявка уже на рассмотрении — ожидайте одобрения";return}
- var ts=new Date().toLocaleString("ru-RU");
- r.push({u:u,p:p,ts:ts,st:"новая"});saveReq(r);
- try{localStorage.setItem("chips_auth","pending");localStorage.setItem("chips_auth_user",n)}catch(e){}
- var cfg={};try{cfg=JSON.parse(localStorage.getItem("chips_tgcfg")||"{}")}catch(e){}
- var msg="Новая заявка в Чипс Студию:\nЮзернейм: "+u+"\nВремя: "+ts;
- if(cfg.token&&cfg.chat){fetch("https://api.telegram.org/bot"+cfg.token+"/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:cfg.chat,text:msg})}).catch(function(){})}
- hideAll();renderWait();show($("waitOverlay"),true);
-};
-$("waitCheck").onclick=function(){var q=myReq();if(q&&q.st==="заблокирован"){show($("waitOverlay"),false);show($("blockOverlay"),true);return}renderWait()};
-$("waitBack").onclick=function(){hideAll();$("authErr").textContent="";show($("authOverlay"),true)};
-$("waitAct").onclick=function(){
- var c=$("waitCode").value.toUpperCase().replace(/[\s\-]/g,"");
- if(!c){$("waitErr").textContent="Введите код одобрения";return}
- if(c==="DURDOM169"){
-  var q=myReq();if(q&&q.st==="новая"){var rr=requests(),ii;for(ii=0;ii<rr.length;ii++){if(rr[ii]===q)rr[ii].st="одобрена"}saveReq(rr)}
-  try{localStorage.setItem("chips_admin_in","1")}catch(e){}
-  $("waitErr").textContent="";$("waitCode").value="";
-  grant();openAdmin();show($("adminOverlay"),true);
-  toast("Режим администратора включён");
-  return;
- }
- var r=requests(),found=null,i;
- for(i=0;i<r.length;i++){var cc=(r[i].code||"").toUpperCase().replace(/[\s\-]/g,"");if(cc&&cc===c&&r[i].st==="одобрена"){found=r[i];break}}
- if(found){try{localStorage.setItem("chips_auth_user",normU(found.u))}catch(e){}grant()}
- else $("waitErr").textContent="Неверный код одобрения";
-};
-$("blockCheck").onclick=function(){
- var q=myReq();
- if(!q||q.st!=="заблокирован"){try{localStorage.setItem("chips_auth","1")}catch(e){}grant()}
- else toast("Аккаунт всё ещё заблокирован — ожидайте разблокировки");
-};
-$("blockExit").onclick=function(){logout()};
-$("adminEnter").onclick=function(){
- var stored=null;try{stored=localStorage.getItem("chips_admin_pass")}catch(e){}
- var already=false;try{already=localStorage.getItem("chips_admin_in")==="1"}catch(e){}
- if(already){$("adminErr").textContent="";openAdmin();return}
- if(!stored){
-  if(!$("adminPass").value){$("adminErr").textContent="Придумайте пароль администратора — он сохранится";return}
-  try{localStorage.setItem("chips_admin_pass",$("adminPass").value)}catch(e){}
-  $("adminErr").textContent="";openAdmin();
- }else if($("adminPass").value===stored){$("adminErr").textContent="";openAdmin()}
- else $("adminErr").textContent="Неверный пароль";
-};
-function openAdmin(){$("adminLogin").style.display="none";$("adminBody").style.display="block";renderReqs();
- var cfg={};try{cfg=JSON.parse(localStorage.getItem("chips_tgcfg")||"{}")}catch(e){}
- $("botToken").value=cfg.token||"";$("chatId").value=cfg.chat||"";
-}
-function tgSend(cfg,text){if(cfg.token&&cfg.chat){fetch("https://api.telegram.org/bot"+cfg.token+"/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:cfg.chat,text:text})}).catch(function(){})}}
-function genCode(r){r.code="";for(var k=0;k<6;k++)r.code+=String(Math.floor(Math.random()*10))}
-function renderReqs(){
- var box=$("reqList"),r=requests();box.innerHTML="";
- if(!r.length){box.innerHTML='<div class="hint">Пока заявок нет.</div>';return}
- r.forEach(function(q,i){
-  var d=document.createElement("div");d.className="req";
-  d.innerHTML="<span><b>"+q.u+"</b> <span style='opacity:.55'>("+q.ts+")</span>"+(q.code&&q.st==="одобрена"?"<br>Код одобрения: <b>"+q.code+"</b>":"")+"</span><span class='st "+(q.st==="одобрена"?"ok":q.st==="новая"?"":"no")+"'>"+q.st+"</span>";
-  if(q.st==="одобрена"&&q.code){
-   var cp=document.createElement("button");cp.className="minibtn";cp.textContent="Копировать код";
-   cp.onclick=function(){try{navigator.clipboard.writeText(q.code)}catch(e){}toast("Код "+q.code+" скопирован")};
-   d.appendChild(cp);
-  }
-  var ok=document.createElement("button");ok.className="minibtn";ok.textContent="Одобрить";
-  ok.onclick=function(){
-   var r=requests();if(r[i].st!=="одобрена"){r[i].st="одобрена";if(!r[i].code)genCode(r[i]);saveReq(r)}
-   var cfg={};try{cfg=JSON.parse(localStorage.getItem("chips_tgcfg")||"{}")}catch(e){}
-   tgSend(cfg,"Заявка одобрена: "+r[i].u+"\nКод одобрения: "+r[i].code);
-   var cur=normU(localStorage.getItem("chips_auth_user")||"");
-   if(cur===normU(r[i].u))grant();
-   toast("Заявка "+r[i].u+" одобрена. Код: "+r[i].code);
-   renderReqs();
-  };
-  var no=document.createElement("button");no.className="minibtn red";no.textContent="Отклонить";
-  no.onclick=function(){var r=requests();r[i].st="отклонена";r[i].prevSt=undefined;saveReq(r);var cur=normU(localStorage.getItem("chips_auth_user")||"");if(cur===normU(r[i].u)){try{localStorage.setItem("chips_auth","pending")}catch(e){}}renderReqs()};
-  var bl=document.createElement("button");bl.className="minibtn"+(q.st==="заблокирован"?"":" red");bl.textContent=q.st==="заблокирован"?"Разблокировать":"Заблокировать";
-  bl.onclick=function(){
-   var r=requests();
-   if(r[i].st==="заблокирован"){r[i].st=r[i].prevSt||"одобрена";r[i].prevSt=undefined;if(!r[i].code)genCode(r[i])}
-   else{r[i].prevSt=r[i].st;r[i].st="заблокирован"}
-   saveReq(r);
-   var cfg={};try{cfg=JSON.parse(localStorage.getItem("chips_tgcfg")||"{}")}catch(e){}
-   tgSend(cfg,(r[i].st==="заблокирован"?"Аккаунт заблокирован: ":"Аккаунт разблокирован: ")+r[i].u);
-   var cur=normU(localStorage.getItem("chips_auth_user")||"");
-   if(cur===normU(r[i].u)){
-    if(r[i].st==="заблокирован"){try{localStorage.setItem("chips_auth","blocked")}catch(e){}show($("adminOverlay"),false);show($("blockOverlay"),true)}
-    else{try{localStorage.setItem("chips_auth","1")}catch(e){}show($("blockOverlay"),false)}
-   }
-   toast(r[i].st==="заблокирован"?"Аккаунт "+r[i].u+" заблокирован":"Аккаунт "+r[i].u+" разблокирован");
-   renderReqs();
-  };
-  d.appendChild(ok);d.appendChild(no);d.appendChild(bl);box.appendChild(d);
- });
-}
-$("tgSave").onclick=function(){
- try{localStorage.setItem("chips_tgcfg",JSON.stringify({token:$("botToken").value.trim(),chat:$("chatId").value.trim()}))}catch(e){}
- $("tgErr").style.color="#7ddf8e";$("tgErr").textContent="Сохранено";
-};
-$("tgTest").onclick=function(){
- var cfg={};try{cfg=JSON.parse(localStorage.getItem("chips_tgcfg")||"{}")}catch(e){}
- if(!cfg.token||!cfg.chat){$("tgErr").style.color="";$("tgErr").textContent="Сначала заполните токен и chat_id";return}
- fetch("https://api.telegram.org/bot"+cfg.token+"/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:cfg.chat,text:"Тест из админ-панели Чипс Студии — уведомления работают!"})})
- .then(function(r){return r.json()}).then(function(j){$("tgErr").style.color=j.ok?"#7ddf8e":"";$("tgErr").textContent=j.ok?"Отправлено! Проверьте Telegram.":"Ошибка Telegram: "+(j.description||"")})
- .catch(function(){$("tgErr").style.color="";$("tgErr").textContent="Сеть недоступна — проверьте токен и интернет"});
-};
-$("passSave").onclick=function(){var v=$("newAdminPass").value.trim();if(!v)return;try{localStorage.setItem("chips_admin_pass",v)}catch(e){}$("newAdminPass").value="";toast("Пароль администратора изменён")};
-$("adminExit").onclick=function(){show($("adminOverlay"),false)};
-var tapN=0;
-$("titleH1").addEventListener("click",function(){
- tapN++;
- if(tapN>=5&&tapN<20)toast("Ещё "+(20-tapN)+" тапов по надписи — откроется админ-панель");
- if(tapN>=20){tapN=0;show($("adminOverlay"),true);$("adminPass").value="";$("adminErr").textContent=""}
-});
-
 /* ---------- Вкладки ---------- */
-var trackLoaded=false,curTab="track";
+var curTab="track";
 function unlockTabs(){
- trackLoaded=true;
  document.querySelectorAll(".tab").forEach(function(t){t.classList.remove("locked")});
  switchTab("tpl");
 }
@@ -590,7 +423,6 @@ function audioFrame(now){
  bassEma=bassEma*0.985+bass*0.015;
  bassSm+=(bass-bassSm)*0.3;
  var thr=bassEma*(1.0+0.14*P.sens)+0.015;
- /* FIX: было 160 (секунд!), должно быть 0.16 секунды */
  if(bass>thr&&bass>0.05&&now-lastBeat>0.16){
   lastBeat=now;beatCount++;
   pulse=Math.min(1.6,pulse+Math.min(1,(bass-bassEma)*4)*P.hit);
@@ -635,7 +467,7 @@ function parseT(str){
  return p.length>1?p[0]*60+p[1]:p[0];
 }
 
-/* ---------- Отрисовка иконок ---------- */
+/* ---------- Иконки ---------- */
 function ic(name,x,y,s,col,a){
  ctx.save();ctx.translate(x,y);ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=Math.max(1.6,s*0.09);ctx.lineCap="round";ctx.lineJoin="round";ctx.globalAlpha*=a;
  var h=s/2;
@@ -660,8 +492,7 @@ function ic(name,x,y,s,col,a){
 }
 
 var HITS=[];
-function btn(id,x,y,s){HITS.push({id:id,x:x,y:y,r:s*0.75});ic(id,x,y,s,btnCol(id),1)}
-function btnCol(id){return"#fff"}
+function btn(id,x,y,s){HITS.push({id:id,x:x,y:y,r:s*0.75});ic(id,x,y,s,"#fff",1)}
 function fitText(text,maxW,px,bold){
  ctx.font=(bold?"600 ":"")+px+'px "Segoe UI",Arial';
  while(ctx.measureText(text).width>maxW&&px>10){px-=1;ctx.font=(bold?"600 ":"")+px+'px "Segoe UI",Arial'}
@@ -676,7 +507,6 @@ function updAcc(){
 }
 
 var demoPeaks=[];
-/* FIX: демо-пики теперь похожи на реальную волну с огибающей */
 for(var dp=0;dp<200;dp++){
  var dt0=dp/200;
  var env=0.35+0.55*Math.pow(Math.sin(dt0*Math.PI*2.2+0.4),2);
@@ -718,7 +548,6 @@ function frame(ts){
  }
  var alpha=0.55+0.45*k;
 
- /* фон */
  var W=cv.width,Hh=cv.height;
  ctx.clearRect(0,0,W,Hh);
  ctx.fillStyle="#0b0507";ctx.fillRect(0,0,W,Hh);
@@ -737,7 +566,6 @@ function frame(ts){
   g.addColorStop(0,hexA(P.accent,gA));g.addColorStop(1,"rgba(11,5,7,0)");
   ctx.fillStyle=g;ctx.fillRect(0,0,W,Hh);
  }
- /* звёзды */
  ctx.save();
  var stV=dt*18*P.starSpd;
  stars.forEach(function(s2){
@@ -749,17 +577,14 @@ function frame(ts){
   ctx.beginPath();ctx.arc(s2.x,s2.y,s2.r*(W/900),0,Math.PI*2);ctx.fill();
  });
  ctx.restore();
- /* шоквейвы */
  for(var wi=waves.length-1;wi>=0;wi--){
   var wv=waves[wi];wv.r+=dt*W*0.7;wv.a-=dt*0.9;
   if(wv.a<=0){waves.splice(wi,1);continue}
   ctx.strokeStyle=hexA(P.accent,wv.a*0.6);ctx.lineWidth=Math.max(2,W*0.004);
   ctx.beginPath();ctx.arc(W/2,Hh/2,wv.r,0,Math.PI*2);ctx.stroke();
  }
- /* вспышка */
  if(flashA>0.01){ctx.fillStyle=hexA(P.accent,flashA);ctx.fillRect(0,0,W,Hh)}
 
- /* ---- подготовка буфера размытия для стекла ---- */
  var BLUR_DIV=3;
  var blurPx=P.gBlur*W/900;
  var useBlur=blurPx>0.5;
@@ -775,7 +600,6 @@ function frame(ts){
   blurCtx.filter='none';
  }
 
- /* ---- карточка ---- */
  HITS=[];
  var cw=W*0.8,ch=Hh*0.62;
  cw0=cw;
@@ -789,38 +613,29 @@ function frame(ts){
  var x0=-cw/2,y0=-ch/2,pad=cw*0.075;
  var r=P.radius*(cw/700);
 
- /* стекло: размытая сцена за карточкой */
  ctx.save();
  rr(x0,y0,cw,ch,r);ctx.clip();
  if(useBlur){
-  /* FIX: рисуем реальную размытую сцену (работает и без bgImg) */
-  ctx.save();
-  ctx.setTransform(1,0,0,1,0,0);
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);
   ctx.drawImage(blurCanvas,0,0,bw,bh,0,0,W,Hh);
   ctx.restore();
  }else{
-  /* прозрачное стекло — сцена напрямую */
-  ctx.save();
-  ctx.setTransform(1,0,0,1,0,0);
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);
   ctx.drawImage(cv,0,0);
   ctx.restore();
  }
- /* плотность стекла — FIX: теперь заметно влияет */
  var dens=0.04+P.gDens*0.32;
  ctx.fillStyle="rgba(255,255,255,"+dens+")";ctx.fillRect(x0,y0,cw,ch);
- /* лёгкое красное свечение сверху для «жидкого» вида */
  var redG=ctx.createLinearGradient(0,y0,0,y0+ch);
  redG.addColorStop(0,hexA(P.accent,0.06*(P.gDens/0.42)));
  redG.addColorStop(0.5,hexA(P.accent,0));
  ctx.fillStyle=redG;ctx.fillRect(x0,y0,cw,ch);
- /* блик */
  var ga=(P.glareA||24)*Math.PI/180;
  var gl=ctx.createLinearGradient(x0,y0,x0+Math.cos(ga)*cw,y0+Math.sin(ga)*ch);
  gl.addColorStop(0,"rgba(255,255,255,"+(0.16*P.glare)+")");
  gl.addColorStop(0.35,"rgba(255,255,255,"+(0.05*P.glare)+")");
  gl.addColorStop(1,"rgba(255,255,255,0)");
  ctx.fillStyle=gl;ctx.fillRect(x0,y0,cw,ch);
- /* бегущий глянец */
  if(P.gloss>0.01){
   var ph=(now*P.glossSpd)%2.4-0.2;
   var gx=x0+cw*ph;
@@ -830,20 +645,16 @@ function frame(ts){
   sw.addColorStop(1,"rgba(255,255,255,0)");
   ctx.fillStyle=sw;ctx.fillRect(x0,y0,cw,ch);
  }
- /* внутренний контур-подсветка */
  rr(x0+1.5,y0+1.5,cw-3,ch-3,Math.max(0,r-1.5));
  ctx.strokeStyle="rgba(255,255,255,0.10)";ctx.lineWidth=1.2;ctx.stroke();
  ctx.restore();
- /* рамка и свечение */
  if(P.edge>0.01){ctx.save();ctx.shadowColor=hexA(P.accent,0.8);ctx.shadowBlur=26*P.edge*(1+pulse*1.2);
   rr(x0,y0,cw,ch,r);ctx.strokeStyle="rgba(255,255,255,"+(0.5+0.4*pulse)+")";ctx.lineWidth=P.border*(cw/700)+1.2;ctx.stroke();ctx.restore()}
  else{rr(x0,y0,cw,ch,r);ctx.strokeStyle="rgba(255,255,255,"+(0.35+0.3*pulse)+")";ctx.lineWidth=P.border*(cw/700)+1.2;ctx.stroke()}
  rr(x0,y0,cw,ch,r);ctx.strokeStyle="rgba(255,255,255,0.18)";ctx.lineWidth=1;ctx.stroke();
 
- /* содержимое */
  var iw=cw-pad*2;
  var u=cw/700;
- /* шапка */
  btn("chev",x0+pad+14*u,y0+pad+16*u,cw*0.05);
  btn("dots",x0+cw-pad-14*u,y0+pad+16*u,cw*0.05);
  var hasAlbum=P.elAlbum&&P.album;
@@ -855,12 +666,10 @@ function frame(ts){
   ctx.fillText(P.album,0,y0+pad+12*u+cw*0.042);ctx.textAlign="left";
  }
  var topY=y0+pad+(hasAlbum?cw*0.11:46*u);
- /* обложка + название */
  var artS=P.tpl==="mini"?Math.min(cw*0.16,ch*0.2):Math.min(cw*0.26,ch*0.34);
  var artX=P.tpl==="rev"?x0+cw-pad-artS:x0+pad;
  var artY=topY;
  if(P.elCover){
-  /* FIX: для center — НЕ рисуем угловой арт (он рисовался дважды) */
   if(P.tpl!=="center"){
    var artScale=1+(P.fxCover?pulse*0.06:0);
    ctx.save();ctx.translate(artX+artS/2,artY+artS/2);ctx.scale(artScale,artScale);
@@ -927,7 +736,6 @@ function frame(ts){
  }
  ctx.restore();
 
- /* индикатор бита в панели */
  var mf=$("meterFill");if(mf)mf.style.width=Math.min(100,bassSm*260)+"%";
  if(mf)mf.style.background=Math.sin(now*14)<0.2&&pulse>0.3?"#fff":"linear-gradient(90deg,#ff2440,#ff8896)";
 }
@@ -947,7 +755,6 @@ function drawChips(cx0,cy0,cw,centered,maxW){
   sx+=w+cw*0.015;
  }
 }
-/* FIX: полностью переписанная волна — ровные центрированные полоски */
 function drawWave(x,y,w,h,t,seg,now,bass){
  if(!P.elWave)return;
  var n=Math.max(32,Math.min(88,Math.round(w/11)));
@@ -959,13 +766,10 @@ function drawWave(x,y,w,h,t,seg,now,bass){
  var midY=y+h/2;
  for(var i=0;i<n;i++){
   var f=i/(n-1);
-  /* линейная интерполяция между соседними пиками — плавно */
   var fi=f*(src.length-1);
   var i0=Math.floor(fi),i1=Math.min(src.length-1,i0+1),fr=fi-i0;
   var pk=src[i0]*(1-fr)+src[i1]*fr;
-  /* лёгкая анимация — «дыхание» + бегущая волна */
   var wob=1+0.10*Math.sin(now*3.5+i*0.55)+0.05*Math.sin(now*7.1+i*1.3);
-  /* усиление от баса и на бите */
   var amp=pk*(0.4+0.6*live)*wob*(1+pulse*0.35);
   var bh=clamp(h*amp*0.62,h*0.07,h*0.92);
   var cxi=x+(i+0.5)*step;
@@ -974,7 +778,6 @@ function drawWave(x,y,w,h,t,seg,now,bass){
   rr(cxi-barW/2,midY-bh/2,barW,bh,Math.min(barW/2,bh*0.5));
   ctx.fill();
  }
- /* точка прогресса */
  var dotX=x+prog*w;
  ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(dotX,midY,Math.max(4,w*0.008),0,Math.PI*2);ctx.fill();
  HITS.push({id:"wave",x:x+w/2,y:midY,r:w/2,waveRect:[x,y,w,h]});
@@ -991,7 +794,6 @@ function drawVolume(x,y,w){
 }
 var cw0=700;
 
-/* ---------- Сегмент ---------- */
 function segBounds(){
  var s=parseT(P.segStart),e=parseT(P.segEnd);
  if(s===null||e===null||e<=s){s=0;e=dur||30}
@@ -999,7 +801,6 @@ function segBounds(){
  return{s:s,e:e};
 }
 
-/* ---------- Взаимодействие с холстом ---------- */
 function toLocal(px,py){
  var rect=cv.getBoundingClientRect();
  var sx=cv.width/rect.width,sy=cv.height/rect.height;
@@ -1010,7 +811,7 @@ function toLocal(px,py){
 }
 var dragMode=null;
 cv.addEventListener("pointerdown",function(e){
- cv.setPointerCapture(e.pointerId);
+ try{cv.setPointerCapture(e.pointerId)}catch(_){}
  var loc=toLocal(e.clientX,e.clientY);
  for(var i=HITS.length-1;i>=0;i--){
   var hb=HITS[i],dx=loc[0]-hb.x,dy=loc[1]-hb.y;
@@ -1023,6 +824,7 @@ cv.addEventListener("pointerdown",function(e){
 });
 cv.addEventListener("pointermove",function(e){
  if(!dragMode)return;
+ e.preventDefault();
  var loc=toLocal(e.clientX,e.clientY);
  for(var i=0;i<HITS.length;i++){
   if(HITS[i].id===(dragMode==="seek"?"wave":"vol")){
@@ -1030,8 +832,9 @@ cv.addEventListener("pointermove",function(e){
    return;
   }
  }
-});
+},{passive:false});
 cv.addEventListener("pointerup",function(){dragMode=null});
+cv.addEventListener("pointercancel",function(){dragMode=null});
 function doSeek(loc,wr){
  if(!audio.src)return;
  var f=clamp((loc[0]-wr[0])/wr[2],0,1);
@@ -1196,7 +999,6 @@ $("segStart").value=P.segStart;$("segEnd").value=P.segEnd;$("repeatSeg").checked
 $("segStart").oninput=function(){P.segStart=this.value;saveP()};
 $("segEnd").oninput=function(){P.segEnd=this.value;saveP()};
 $("repeatSeg").onchange=function(){P.repeatSeg=this.checked;saveP()};
-$("glassBtn").onclick=function(){logout()};
 
 function syncUI(){
  $("rSpeed").value=P.speed;$("vSpeed").textContent=P.speed.toFixed(2)+"x";
@@ -1219,9 +1021,6 @@ document.querySelectorAll(".pill[data-fmt],.pill[data-q]").forEach(function(p){
 });
 document.querySelectorAll("#introPills .pill").forEach(function(p){p.classList.toggle("on",p.dataset.intro===P.intro)});
 document.querySelectorAll("#outroPills .pill").forEach(function(p){p.classList.toggle("on",p.dataset.outro===P.outro)});
-var gate=null;try{gate=localStorage.getItem("chips_auth")}catch(e){}
-if(gate==="1"||gate==="pending"||gate==="blocked"){if(accessScreen())hideAll()}
-else show($("authOverlay"),true);
 resizeCanvas();
 requestAnimationFrame(frame);
 })();
